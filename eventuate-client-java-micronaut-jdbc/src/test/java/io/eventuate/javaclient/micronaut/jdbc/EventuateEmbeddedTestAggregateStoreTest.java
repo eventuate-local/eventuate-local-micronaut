@@ -7,7 +7,7 @@ import io.eventuate.javaclient.commonimpl.common.SerializedEvent;
 import io.eventuate.javaclient.commonimpl.crud.*;
 import io.eventuate.javaclient.commonimpl.crud.sync.AggregateCrud;
 import io.eventuate.javaclient.commonimpl.events.sync.AggregateEvents;
-import io.micronaut.test.annotation.MicronautTest;
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import org.junit.jupiter.api.Test;
 
 import jakarta.inject.Inject;
