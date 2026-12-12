@@ -12,8 +12,8 @@ dependencyManagement {
 }
 
 dependencies {
-    api project(":eventuate-client-java")
-    api project(":eventuate-client-java-event-handling")
+    api "io.eventuate.local.java:eventuate-client-java:$eventuateLocalVersion"
+    api "io.eventuate.local.java:eventuate-client-java-event-handling:$eventuateLocalVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"

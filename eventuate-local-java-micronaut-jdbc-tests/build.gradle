@@ -13,7 +13,7 @@ dependencyManagement {
 
 dependencies {
     testImplementation project(":eventuate-local-java-micronaut-jdbc-tests-common")
-    testImplementation "io.eventuate.common:eventuate-common-micronaut-data-jdbc:$eventuateCommonVersion"
+    testImplementation "io.eventuate.common.micronaut:eventuate-common-micronaut-data-jdbc:$eventuateCommonMicronautVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"

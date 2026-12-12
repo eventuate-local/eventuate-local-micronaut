@@ -13,14 +13,14 @@ dependencyManagement {
 }
 
 dependencies {
-    api project (":eventuate-local-java-common")
-    api project (":eventuate-local-java-events")
+    api "io.eventuate.local.java:eventuate-local-java-common:$eventuateLocalVersion"
+    api "io.eventuate.local.java:eventuate-local-java-events:$eventuateLocalVersion"
 
 
     api project(":eventuate-client-java-micronaut-common-events")
-    api "io.eventuate.messaging.kafka:eventuate-messaging-kafka-micronaut-basic-consumer:$eventuateMessagingKafkaVersion"
-    api "io.eventuate.messaging.kafka:eventuate-messaging-kafka-micronaut-consumer:$eventuateMessagingKafkaVersion"
-    api "io.eventuate.messaging.kafka:eventuate-messaging-kafka-micronaut-common:$eventuateMessagingKafkaVersion"
+    api "io.eventuate.messaging.kafka.micronaut:eventuate-messaging-kafka-micronaut-basic-consumer:$eventuateMessagingKafkaMicronautVersion"
+    api "io.eventuate.messaging.kafka.micronaut:eventuate-messaging-kafka-micronaut-consumer:$eventuateMessagingKafkaMicronautVersion"
+    api "io.eventuate.messaging.kafka.micronaut:eventuate-messaging-kafka-micronaut-common:$eventuateMessagingKafkaMicronautVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"

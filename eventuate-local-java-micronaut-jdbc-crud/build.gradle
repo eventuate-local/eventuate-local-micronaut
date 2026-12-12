@@ -13,12 +13,12 @@ dependencyManagement {
 }
 
 dependencies {
-    api project (":eventuate-local-java-common")
-    api project (":eventuate-local-java-crud")
+    api "io.eventuate.local.java:eventuate-local-java-common:$eventuateLocalVersion"
+    api "io.eventuate.local.java:eventuate-local-java-crud:$eventuateLocalVersion"
 
-    api "io.eventuate.common:eventuate-common-micronaut-data-jdbc:$eventuateCommonVersion"
+    api "io.eventuate.common.micronaut:eventuate-common-micronaut-data-jdbc:$eventuateCommonMicronautVersion"
 
-    api "io.eventuate.common:eventuate-common-micronaut-id:$eventuateCommonVersion"
+    api "io.eventuate.common.micronaut:eventuate-common-micronaut-id:$eventuateCommonMicronautVersion"
     api project(":eventuate-client-java-micronaut-common-crud")
 
     annotationProcessor "io.micronaut:micronaut-inject-java"

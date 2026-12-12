@@ -12,7 +12,7 @@ dependencyManagement {
 }
 
 dependencies {
-    api project(":eventuate-client-java-tests-common")
+    api "io.eventuate.local.java:eventuate-client-java-tests-common:$eventuateLocalVersion"
     api project(":eventuate-client-java-tests-example-micronaut")
 
     annotationProcessor "io.micronaut:micronaut-inject-java"

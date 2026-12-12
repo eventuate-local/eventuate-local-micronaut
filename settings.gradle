@@ -1,0 +1,31 @@
+include 'eventuate-client-java-micronaut'
+include 'eventuate-client-java-micronaut-common'
+include 'eventuate-client-java-micronaut-common-common'
+include 'eventuate-client-java-micronaut-common-crud'
+include 'eventuate-client-java-micronaut-common-events'
+include 'eventuate-client-java-micronaut-crud'
+include 'eventuate-client-java-micronaut-events'
+include 'eventuate-client-java-micronaut-jdbc'
+include 'eventuate-client-java-tests-common-micronaut'
+include 'eventuate-client-java-tests-example-micronaut'
+include 'eventuate-local-java-micronaut-events'
+include 'eventuate-local-java-micronaut-jdbc'
+include 'eventuate-local-java-micronaut-jdbc-crud'
+include 'eventuate-local-java-micronaut-jdbc-metadata-tests'
+include 'eventuate-local-java-micronaut-jdbc-snapshot-tests'
+include 'eventuate-local-java-micronaut-jdbc-tests'
+include 'eventuate-local-java-micronaut-jdbc-tests-common'
+include 'eventuate-local-micronaut-bom'
+
+rootProject.name = 'eventuate-local-micronaut'
+
+// The local repository that Eventuate builds deploy to and read from. It is set here, not in gradle.properties,
+// so that no home directory is committed. -PdeployUrl=... and -PeventuateMavenRepoUrl=... override it.
+def testDeployUrl = "file://${System.getProperty('user.home')}/.m2/testdeploy"
+
+gradle.beforeProject { project ->
+    if (!project.hasProperty("deployUrl"))
+        project.ext.deployUrl = testDeployUrl
+    if (!project.hasProperty("eventuateMavenRepoUrl"))
+        project.ext.eventuateMavenRepoUrl = "${testDeployUrl},https://snapshots.repositories.eventuate.io/repository"
+}

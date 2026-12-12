@@ -11,9 +11,9 @@ dependencyManagement {
 }
 
 dependencies {
-    api project (":eventuate-client-java-micronaut-common")
-    api project (":eventuate-local-java-micronaut-jdbc-crud")
-    api project (":eventuate-local-java-micronaut-events")
+    api project(":eventuate-client-java-micronaut-common")
+    api project(":eventuate-local-java-micronaut-jdbc-crud")
+    api project(":eventuate-local-java-micronaut-events")
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"

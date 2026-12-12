@@ -14,7 +14,7 @@ dependencyManagement {
 dependencies {
     api project(":eventuate-local-java-micronaut-jdbc")
     api project(":eventuate-client-java-tests-common-micronaut")
-    api project(":eventuate-local-java-jdbc-tests-common")
+    api "io.eventuate.local.java:eventuate-local-java-jdbc-tests-common:$eventuateLocalVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"
