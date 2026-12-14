@@ -8,6 +8,7 @@ buildscript {
     }
     dependencies {
         classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-publish:$eventuatePluginsGradleVersion"
+        classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-test-variants:$eventuatePluginsGradleVersion"
         classpath "com.avast.gradle:gradle-docker-compose-plugin:$dockerComposePluginVersion"
     }
 }
@@ -66,6 +67,23 @@ gradle.projectsEvaluated {
         archives project.aggregateJavaDocsJar
     }
 
+}
+
+apply plugin: "io.eventuate.plugins.gradle.testvariants.TestVariants"
+
+testVariants {
+    variant('mssql') {
+        database 'mssql'; environment MICRONAUT_ENVIRONMENTS: 'mssql', EVENTUATEDATABASE: 'mssql'
+        variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+    variant('mysql') {
+        database 'mysql'; environment EVENTUATEDATABASE: 'mysql'
+        variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+    variant('postgres') {
+        database 'postgres'; environment MICRONAUT_ENVIRONMENTS: 'postgres', EVENTUATEDATABASE: 'postgresql'
+        variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
 }
 
 dockerCompose {
