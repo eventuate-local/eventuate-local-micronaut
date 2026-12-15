@@ -73,15 +73,15 @@ apply plugin: "io.eventuate.plugins.gradle.testvariants.TestVariants"
 
 testVariants {
     variant('mssql') {
-        database 'mssql'; environment MICRONAUT_ENVIRONMENTS: 'mssql', EVENTUATEDATABASE: 'mssql'
+        database 'mssql'; environment MICRONAUT_ENVIRONMENTS: 'mssql'
         variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
     }
     variant('mysql') {
-        database 'mysql'; environment EVENTUATEDATABASE: 'mysql'
+        database 'mysql'
         variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
     }
     variant('postgres') {
-        database 'postgres'; environment MICRONAUT_ENVIRONMENTS: 'postgres', EVENTUATEDATABASE: 'postgresql'
+        database 'postgres'; environment MICRONAUT_ENVIRONMENTS: 'postgres'
         variant('DbId') { environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
     }
 }
